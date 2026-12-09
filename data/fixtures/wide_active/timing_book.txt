@@ -1,0 +1,12 @@
+title=加宽有效窗
+h_sync=4
+h_back=3
+h_active=20
+h_front=2
+v_sync=2
+v_back=2
+v_active=10
+v_front=1
+h_total=29
+v_total=15
+active_pixels=200

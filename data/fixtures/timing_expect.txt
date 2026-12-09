@@ -1,0 +1,6 @@
+# Expected constants for compact scan timing (must match timing_params.vh).
+h_total=25
+v_total=13
+active_pixels=128
+h_active=16
+v_active=8

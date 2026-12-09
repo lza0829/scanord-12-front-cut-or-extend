@@ -1,0 +1,12 @@
+title=拉长场同步
+h_sync=4
+h_back=3
+h_active=16
+h_front=2
+v_sync=3
+v_back=2
+v_active=8
+v_front=1
+h_total=25
+v_total=14
+active_pixels=128
