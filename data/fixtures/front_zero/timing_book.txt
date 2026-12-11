@@ -1,0 +1,12 @@
+title=零前肩对照
+h_sync=4
+h_back=3
+h_active=16
+h_front=0
+v_sync=2
+v_back=2
+v_active=8
+v_front=0
+h_total=23
+v_total=12
+active_pixels=128

@@ -1,5 +1,6 @@
 compact_base
 wide_porch
+front_zero
 tall_porch
 narrow_active
 wide_active

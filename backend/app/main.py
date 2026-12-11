@@ -1,23 +1,29 @@
 """
 场序控制面：只回 title/summary/lines/table/report/ok，禁止把原始结构包甩给页面。
+前肩归类（cut 即灭 / extend 仍算有效）由 harness.front_class 统一裁决并持久化。
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
-from harness import dual_slot, suite
+from harness import dual_slot, front_class, suite
 
-app = FastAPI(title="场序", version="0.2.0")
+app = FastAPI(title="场序", version="0.3.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+class FrontModeBody(BaseModel):
+    mode: str
 
 
 def ui_only(payload: dict) -> dict:
@@ -30,9 +36,28 @@ def ui_only(payload: dict) -> dict:
         out["table"] = payload["table"]
     if payload.get("report"):
         out["report"] = payload["report"]
+    # 有效窗格页的逐拍格子数据（前肩点亮/熄灭跟随当前归类）。
+    if payload.get("grid") is not None:
+        out["grid"] = payload["grid"]
     if "ok" in payload:
         out["ok"] = bool(payload["ok"])
     return out
+
+
+@app.get("/api/front-class")
+def api_front_class():
+    """前肩归类唯一口径状态：当前面、两面矩阵、样本不变量、长样逐拍格子。"""
+    return front_class.api_payload()
+
+
+@app.post("/api/front-class")
+def api_front_class_set(body: FrontModeBody):
+    """切换前肩归类（cut 即灭 / extend 仍算有效）并持久化；冷启动后仍认准此面。"""
+    try:
+        front_class.set_mode(body.mode, actor="api")
+    except front_class.FrontModeError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return front_class.api_payload()
 
 
 @app.get("/api/health")

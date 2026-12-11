@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 COPY rtl /app/rtl
 COPY tb /app/tb
 COPY scripts /app/scripts
+COPY tests /app/tests
 COPY harness /app/harness
 COPY policies /app/policies
 COPY data/fixtures /app/data/fixtures

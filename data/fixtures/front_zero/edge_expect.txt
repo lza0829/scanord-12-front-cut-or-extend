@@ -1,0 +1,9 @@
+hsync_active_low=1
+vsync_active_low=1
+de_high_in_window=1
+blank_xy_must_zero=1
+max_x=15
+max_y=7
+h_front_zero=1
+v_front_zero=1
+front_class_two_sides_equal=1

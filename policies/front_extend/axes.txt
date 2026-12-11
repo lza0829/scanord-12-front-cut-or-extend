@@ -1,0 +1,3 @@
+分叉维：前肩仍算有效（front_extend，RTL front_class 的 mode_cut=0）
+归类规则：行前肩段 h_front 内的有效标记必须保持有效，统计有效拍数必须把整段前肩包含在内，即 h_active+h_front；长前肩 wide_porch 上扩展=20 拍，与即灭 16 拍恰差一整段前肩 4 拍。
+不变项：窗口起点仍钉在后肩尾 h_sync+h_back（紧凑基线与邻签槽为 4+3=7；长前肩 wide_porch 为 4+5=9，两种归类下都不动），后肩一侧旧规矩成立；邻路槽乙旁路起点读数维持 7，不得被本路串改；全仓页面与 RTL 共用 policies/front_class.selection 这同一种归类；零前肩 front_zero（h_front=0）上两面同值 16；切换后结果随面对调，冷启动后仍认准持久化的同一面；合取仍要仿真过且综合无锁存。
